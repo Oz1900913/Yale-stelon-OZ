@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Yale Stelon - AI Forex Analysis</title>
+    <style>
+        body {
+            background: #0d0f12;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 { color: #4fc3f7; }
+        pre {
+            background: #1c1f24;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Yale Stelon</h1>
+<p>AI Forex Auto Analysis & Auto Entry System</p>
+
+<h3>Analysis Results:</h3>
+<pre id="results">Loading...</pre>
+
+<script>
+    async function loadData() {
+        try {
+            const res = await fetch("/api/analysis");
+            const data = await res.json();
+            document.getElementById("results").innerText = JSON.stringify(data, null, 2);
+        } catch (e) {
+            document.getElementById("results").innerText = "API not connected yet.";
+        }
+    }
+    loadData();
+</script>
+
+</body>
+</html>
