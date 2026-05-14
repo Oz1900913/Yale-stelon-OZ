@@ -1,2 +1,2 @@
 # Yale-stelon-OZ
-Site apk for analyse forex
+Site apk for analysis 
